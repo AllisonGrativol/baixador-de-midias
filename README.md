@@ -1,5 +1,7 @@
 # Baixador de Mídias
 
+![Baixador de Mídias](assets/banner.svg)
+
 CLI para organizar extração e download autorizado de mídia e metadados em lotes.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
