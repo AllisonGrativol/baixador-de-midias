@@ -12,3 +12,4 @@ build/
 .vscode/
 output/
 data/private/
+downloads/

@@ -2,55 +2,119 @@
 
 ![Baixador de Mídias](assets/banner.svg)
 
-CLI para organizar extração e download autorizado de mídia e metadados em lotes.
+CLI para baixar arquivos de **URLs diretas autorizadas**, organizando em pastas por tipo e registrando metadados em lote.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17 — CLI em Python (só biblioteca padrão), 7 testes automatizados passando (servidor local, sem rede externa).
 
-## Objetivo
+## ⚠️ Direitos autorais (leia antes)
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+Baixe somente conteúdo **próprio, autorizado ou livre**, respeitando os termos de uso de cada site. Esta ferramenta baixa apenas o arquivo que uma **URL direta** aponta: ela **não** extrai mídia de páginas de vídeo/redes sociais e **não** burla proteções, paywalls ou DRM.
 
-## Escopo planejado
+## O que ela faz
 
-- Fila de urls autorizadas, metadados, retomada de lotes e relatórios.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
+- Baixa arquivos de URLs diretas `http://`, `https://` ou `file://` via `urllib` (biblioteca padrão).
+- Organiza em subpastas por tipo: `imagens/`, `videos/`, `audios/`, `documentos/`, `outros/` (desligável com `--sem-organizar`).
+- Registra **metadados** de cada download em `metadados.json`: URL, nome, caminho, categoria, tamanho em bytes, **hash SHA-256**, tipo de conteúdo e data/hora.
+- **Lote**: arquivo texto com uma URL por linha (`--lote`), continuando mesmo se alguma falhar, com resumo no final.
+- **Retomada simples** (`--retomar`): se já existe um arquivo parcial, pede só o restante ao servidor (cabeçalho Range HTTP); se o servidor não aceitar, baixa do zero.
+- Sem sobrescrever por acidente: nomes repetidos viram `arquivo-1.ext`, `arquivo-2.ext`...
 
-## Stack planejada
+## Instalação
 
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
+Requer apenas **Python 3.10+** — nenhuma dependência externa, nada para instalar com pip.
+
+```bash
+git clone https://github.com/AllisonGrativol/baixador-de-midias.git
+cd baixador-de-midias
+python3 src/main.py --help
+```
+
+## Uso
+
+### 1. Baixar um arquivo de URL direta autorizada
+
+```bash
+python3 src/main.py "https://exemplo.com/arquivos/minha-foto.jpg" --destino downloads
+```
+
+### 2. Exemplo real executado (arquivo local via `file://`)
+
+```bash
+python3 src/main.py "file:///tmp/demo-baixador/origem/leia-me.txt" --destino /tmp/demo-baixador/downloads
+```
+
+Saída real:
+
+```text
+OK    documentos/leia-me.txt (36 bytes, sha256 bd889a1fc70d...)
+Metadados salvos em /tmp/demo-baixador/downloads/metadados.json
+Resumo: 1 baixado(s), 0 falha(s).
+```
+
+E o `metadados.json` gerado:
+
+```json
+[
+  {
+    "url": "file:///tmp/demo-baixador/origem/leia-me.txt",
+    "nome": "leia-me.txt",
+    "arquivo": "documentos/leia-me.txt",
+    "categoria": "documentos",
+    "tamanho_bytes": 36,
+    "sha256": "bd889a1fc70d6730c13223a9d14fa2a89efb8a115ecd3cf1704b61f24c44038a",
+    "tipo_conteudo": "text/plain",
+    "baixado_em": "2026-12-17T23:50:10+00:00"
+  }
+]
+```
+
+### 3. Lote e retomada
+
+```bash
+# urls.txt: uma URL direta por linha, linhas com # são comentários
+python3 src/main.py --lote urls.txt --destino downloads
+python3 src/main.py "https://exemplo.com/video.mp4" --destino downloads --retomar
+```
+
+## Testes
+
+7 testes com `unittest` (biblioteca padrão), **sem rede externa** — usam um servidor HTTP local em thread (incluindo suporte a Range para a retomada) e URLs `file://`:
+
+```bash
+python3 -m unittest discover -s tests -v
+# Ran 7 tests ... OK
+```
+
+## Limites honestos
+
+- Só URLs **diretas** de arquivo. Não interpreta páginas, não escolhe qualidade/formato de vídeo, não baixa playlists.
+- Retomada depende de o servidor aceitar Range; sem isso, recomeça do zero. Não há downloads em paralelo nem limite de velocidade.
+- Sem autenticação: URLs que exigem login/cookies não funcionam.
+- A categoria é decidida pela extensão do nome (com palpite pelo Content-Type quando não há extensão) — pode classificar errado em casos raros.
+- Quem usa é responsável por ter direito de baixar cada arquivo.
 
 ## Estrutura
 
 ```text
 .
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
+├── assets/banner.svg
+├── docs/architecture.md
+├── src/main.py          # CLI completa (biblioteca padrão)
+├── tests/test_main.py   # 7 testes, servidor local
+├── PROMPT-MUSE.md
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
-
-```bash
-git clone https://github.com/AllisonGrativol/baixador-de-midias.git
-cd baixador-de-midias
-```
-
 ## Roadmap
 
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
+- [x] Definir o menor caso de uso funcional
+- [x] Implementar o núcleo com testes
+- [x] Adicionar exemplo reproduzível de uso
+- [x] Revisar segurança, privacidade e limites
+- [ ] Barra de progresso para arquivos grandes
+- [ ] Verificação opcional de hash esperado por URL no lote
 
 ## PROMPT PARA COLOCAR NO MUSE
 

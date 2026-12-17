@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2027"/><stop offset="1" stop-color="#2c5364"/></linearGradient></defs>
-<rect width="1200" height="320" fill="url(#g)"/>
-<circle cx="1050" cy="60" r="140" fill="#ffffff" opacity="0.08"/><circle cx="1120" cy="280" r="90" fill="#ffffff" opacity="0.06"/>
-<text x="70" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Baixador de Mídias</text>
-<text x="72" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#dbeafe">ALLISON GRATIVOL · projeto educacional em desenvolvimento</text>
-<rect x="72" y="235" width="180" height="6" rx="3" fill="#38bdf8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Baixador de Mídias — MVP funcional">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.6" stop-color="#1e3a5f"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#fundo)"/>
+  <!-- seta de download sobre bandeja -->
+  <g stroke="#38bdf8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="985" y1="55" x2="985" y2="185"/>
+    <polyline points="915,130 985,200 1055,130"/>
+  </g>
+  <path d="M 880 225 h 210 v 45 a 12 12 0 0 1 -12 12 h -186 a 12 12 0 0 1 -12 -12 z" fill="none" stroke="#7dd3fc" stroke-width="8"/>
+  <g font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="17" fill="#bae6fd" text-anchor="middle">
+    <text x="905" y="310">imagens/</text>
+    <text x="985" y="310">videos/</text>
+    <text x="1065" y="310">audios/</text>
+  </g>
+  <text x="70" y="118" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="56" font-weight="700" fill="#ffffff">Baixador de Mídias</text>
+  <text x="72" y="168" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="25" fill="#e0f2fe">URLs diretas autorizadas, pastas por tipo e hash SHA-256</text>
+  <text x="72" y="205" font-family="Consolas, Menlo, monospace" font-size="20" fill="#7dd3fc">python3 src/main.py --lote urls.txt --destino downloads</text>
+  <g>
+    <rect x="72" y="232" width="215" height="40" rx="20" fill="#0284c7"/>
+    <circle cx="98" cy="252" r="7" fill="#ffffff"/>
+    <text x="114" y="259" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#ffffff">MVP FUNCIONAL</text>
+  </g>
+  <text x="308" y="259" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="19" fill="#bae6fd">7 testes passando · Python · sem dependências</text>
 </svg>
