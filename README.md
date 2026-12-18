@@ -2,6 +2,8 @@
 
 ![Baixador de Mídias](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Baixador de Mídias" width="120"></p>
+
 CLI para baixar arquivos de **URLs diretas autorizadas**, organizando em pastas por tipo e registrando metadados em lote.
 
 > **Status:** MVP funcional testado em 2026-12-17 — CLI em Python (só biblioteca padrão), 7 testes automatizados passando (servidor local, sem rede externa).
